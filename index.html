@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eye-Driven Chromatic Drift</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="mainCanvas"></canvas>
+    
+    <div id="controls">
+        <button id="toggleMode" style="display: none;">Switch to Chromatic Mode</button>
+        <button id="toggleTracking">Start Tracking</button>
+        <div id="status">Tracking: OFF | Mode: Original</div>
+    </div>
+
+    <div id="calibration" class="hidden">
+        <div class="calibration-overlay">
+            <h2>Eye Tracking Calibration</h2>
+            <p>Click on each point that appears</p>
+            <div id="calibrationProgress"></div>
+        </div>
+    </div>
+
+    <!-- WebGazer.js for eye tracking -->
+    <script src="https://webgazer.cs.brown.edu/webgazer.js"></script>
+    
+    <!-- Our modules -->
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>
