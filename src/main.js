@@ -155,9 +155,7 @@ class App {
   async _loadAvailableImages() {
     // List of available paintings (add your images here)
     const paintings = [
-      'paintings/painting1.jpg',
-      'paintings/painting2.jpg',
-      'paintings/painting3.jpg',
+      'paintings/kuindzhi_birch_forest.jpg'
       // Add more paintings as needed
     ];
 
