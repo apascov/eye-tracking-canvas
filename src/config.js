@@ -29,6 +29,10 @@ export const SETTINGS = {
   // Optional debug visual indicator of applied gaze
   showGazeIndicator: true,
 
+  // Background image settings
+  backgroundMode: 'white',  // 'white' or 'image'
+  currentImage: null,       // Path to current background image
+
   // Ignore stale predictions (disabled - timestamp check was too aggressive)
   // maxPredictionAgeMs: 120,
 

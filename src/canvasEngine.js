@@ -25,6 +25,10 @@ export class CanvasEngine {
     // Active flag gates updates during calibration / pause
     this.active = true;
 
+    // Background image support
+    this.backgroundImage = null;
+    this.backgroundMode = SETTINGS.backgroundMode;
+
     // Optional gaze indicator element
     this.gazeIndicator = null;
     if (SETTINGS.showGazeIndicator) {
@@ -44,14 +48,21 @@ export class CanvasEngine {
    * Initialize canvas to white (t = 0)
    */
   initializeCanvas() {
-    // Fill with white
-    for (let i = 0; i < this.imageData.data.length; i += 4) {
-      this.imageData.data[i] = 255;     // R
-      this.imageData.data[i + 1] = 255; // G
-      this.imageData.data[i + 2] = 255; // B
-      this.imageData.data[i + 3] = 255; // A
+    if (this.backgroundMode === 'image' && this.backgroundImage) {
+      // Draw background image
+      this.ctx.drawImage(this.backgroundImage, 0, 0, this.width, this.height);
+      // Get image data for manipulation
+      this.imageData = this.ctx.getImageData(0, 0, this.width, this.height);
+    } else {
+      // Fill with white
+      for (let i = 0; i < this.imageData.data.length; i += 4) {
+        this.imageData.data[i] = 255;     // R
+        this.imageData.data[i + 1] = 255; // G
+        this.imageData.data[i + 2] = 255; // B
+        this.imageData.data[i + 3] = 255; // A
+      }
+      this.ctx.putImageData(this.imageData, 0, 0);
     }
-    this.ctx.putImageData(this.imageData, 0, 0);
   }
   
   /**

@@ -11,6 +11,9 @@ class App {
     this.canvas = document.getElementById('mainCanvas');
     this.toggleModeBtn = document.getElementById('toggleMode');
     this.toggleTrackingBtn = document.getElementById('toggleTracking');
+    this.toggleBackgroundBtn = document.getElementById('toggleBackground');
+    this.backgroundSelector = document.getElementById('backgroundSelector');
+    this.imageSelect = document.getElementById('imageSelect');
     this.statusDiv = document.getElementById('status');
 
     this.canvasEngine = new CanvasEngine(this.canvas);
@@ -55,6 +58,9 @@ class App {
     this.toggleTrackingBtn.addEventListener('click', async () => {
       await this._toggleTracking();
     });
+    this.toggleBackgroundBtn.addEventListener('click', () => this._toggleBackground());
+    this.imageSelect.addEventListener('change', (e) => this._loadImage(e.target.value));
+    this._loadAvailableImages();
     document.addEventListener('keydown', (e) => {
       const k = e.key.toLowerCase();
       if (k === 'm') this._toggleColorMode();
@@ -111,6 +117,56 @@ class App {
    */
   _resetCanvas() {
     this.canvasEngine.reset();
+  }
+
+  /**
+   * Toggle background mode
+   */
+  _toggleBackground() {
+    const isImage = this.canvasEngine.backgroundMode === 'image';
+    if (isImage) {
+      this.canvasEngine.clearBackgroundImage();
+      this.toggleBackgroundBtn.textContent = 'Background: White';
+      this.backgroundSelector.style.display = 'none';
+    } else {
+      this.backgroundSelector.style.display = 'block';
+      this.toggleBackgroundBtn.textContent = 'Background: Image';
+    }
+  }
+
+  /**
+   * Load background image
+   */
+  async _loadImage(imagePath) {
+    if (!imagePath) return;
+    try {
+      await this.canvasEngine.loadBackgroundImage(imagePath);
+      this.toggleBackgroundBtn.textContent = 'Background: Image';
+      this._updateStatus();
+    } catch (err) {
+      console.error('Failed to load image:', err);
+      alert('Failed to load image. Please check the file path.');
+    }
+  }
+
+  /**
+   * Load available images from paintings folder
+   */
+  async _loadAvailableImages() {
+    // List of available paintings (add your images here)
+    const paintings = [
+      'paintings/painting1.jpg',
+      'paintings/painting2.jpg',
+      'paintings/painting3.jpg',
+      // Add more paintings as needed
+    ];
+
+    paintings.forEach(path => {
+      const option = document.createElement('option');
+      option.value = path;
+      option.textContent = path.split('/').pop();
+      this.imageSelect.appendChild(option);
+    });
   }
   
   /**
